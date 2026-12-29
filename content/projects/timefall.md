@@ -38,6 +38,8 @@ I did not add Vulkan next to OpenGL. On day two I deleted the OpenGL backend and
 
 The engine talks to a small set of backend-agnostic types in `Timefall/RHI`: `RenderDevice`, `CommandList`, `GpuBuffer`, `Texture`, `RenderTarget` and `GraphicsPipeline`. Each one hides its Vulkan implementation behind a private `Impl`, so no Vulkan header leaks into renderer or editor code.
 
+![Timefall renderer architecture: editor and scripts on top, the renderer in the middle, the RHI below it and the Vulkan 1.4 backend at the bottom](/Images/timefall_architecture.svg)
+
 - **One frame clock.** Every frame in flight signals a rising frame value. Anything the GPU might still be using is destroyed through a deferred deletion queue once its frame has retired. GPU-to-CPU readback runs on the same clock: a copy recorded in frame N is readable once N retires, with no fences at the call site.
 - **Memory.** Buffers and textures are allocated through VMA. A per-frame bump allocator is the single source of streaming memory (vertex streams, uniform slices, per-draw arrays) and is reset only after its frame slot has been proven retired. Uploads go through a staging ring with row-chunked image copies, and mips are generated on the GPU.
 - **Image layouts** are tracked per subresource, so passes can target a single layer and mip, and transitions are inserted automatically when a render target is used.

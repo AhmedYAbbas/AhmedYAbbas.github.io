@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 520" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Timefall renderer architecture</title>
+  <desc id="d">Editor and game code use the renderer, which talks only to the RHI. The RHI is implemented by the Vulkan backend. Slang shaders are compiled to SPIR-V with reflection and feed pipeline creation.</desc>
+  <style>
+    .box { fill: #23262d; stroke: #4b5160; stroke-width: 1.2; }
+    .rhi { fill: #1c2a3a; stroke: #78c4ff; }
+    .vk  { fill: #2a2130; stroke: #b48ead; }
+    .h { fill: #f2f2f4; font-size: 15px; font-weight: 600; }
+    .s { fill: #b9bcc6; font-size: 12.5px; }
+    .lab { fill: #8d93a3; font-size: 11.5px; letter-spacing: .06em; }
+    .arr { stroke: #8d93a3; stroke-width: 1.5; fill: none; marker-end: url(#a); }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8d93a3"/></marker></defs>
+  <rect width="880" height="520" fill="#16181c" rx="14"/>
+
+  <text x="30" y="40" class="lab">ENGINE AND EDITOR</text>
+  <rect x="30" y="52" width="250" height="70" class="box" rx="10"/>
+  <text x="48" y="80" class="h">Editor (Dear ImGui)</text>
+  <text x="48" y="102" class="s">viewport, picking, profiler</text>
+  <rect x="300" y="52" width="250" height="70" class="box" rx="10"/>
+  <text x="318" y="80" class="h">Scene and C# scripts</text>
+  <text x="318" y="102" class="s">entt ECS, .NET 9 via hostfxr</text>
+  <rect x="570" y="52" width="280" height="70" class="box" rx="10"/>
+  <text x="588" y="80" class="h">Regression harness</text>
+  <text x="588" y="102" class="s">--regression, golden-image compare</text>
+
+  <text x="30" y="160" class="lab">RENDERER</text>
+  <rect x="30" y="172" width="820" height="62" class="box" rx="10"/>
+  <text x="48" y="198" class="h">Renderer3D, Renderer2D, Scene::RenderRuntime</text>
+  <text x="48" y="219" class="s">Prepare/Record split, forward opaque and blended passes, shadows, IBL, HDR resolve</text>
+
+  <text x="30" y="272" class="lab">RHI (BACKEND-AGNOSTIC)</text>
+  <rect x="30" y="284" width="820" height="62" class="box rhi" rx="10"/>
+  <text x="48" y="310" class="h">RenderDevice · CommandList · GpuBuffer · Texture · RenderTarget · GraphicsPipeline</text>
+  <text x="48" y="331" class="s">FrameAllocator (per-frame bump memory) · GpuReadback (frame-clock copies) · Bindings</text>
+
+  <text x="30" y="384" class="lab">VULKAN 1.4 BACKEND</text>
+  <rect x="30" y="396" width="560" height="96" class="box vk" rx="10"/>
+  <text x="48" y="422" class="h">Platform/Vulkan</text>
+  <text x="48" y="444" class="s">frame ring and deletion queue · VMA · staging upload ring</text>
+  <text x="48" y="463" class="s">bindless table · sampler cache · swapchain · Tracy GPU zones</text>
+  <text x="48" y="482" class="s">per-subresource layout tracking · multiview passes</text>
+
+  <rect x="610" y="396" width="240" height="96" class="box" rx="10"/>
+  <text x="628" y="422" class="h">Slang shaders</text>
+  <text x="628" y="444" class="s">SPIR-V + reflection</text>
+  <text x="628" y="463" class="s">content-hashed cache</text>
+  <text x="628" y="482" class="s">hot reload, build-time check</text>
+
+  <path d="M155 122 V172" class="arr"/>
+  <path d="M425 122 V172" class="arr"/>
+  <path d="M710 122 V172" class="arr"/>
+  <path d="M440 234 V284" class="arr"/>
+  <path d="M310 346 V396" class="arr"/>
+  <path d="M730 396 V346" class="arr"/>
+</svg>
