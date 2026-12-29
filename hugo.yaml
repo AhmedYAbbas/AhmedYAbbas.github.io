@@ -1,6 +1,6 @@
-baseURL: ""
+baseURL: "https://ahmedyabbas.github.io/"
 languageCode: en-us
-title: Ahmed Yasser - Portfolio
+title: "Ahmed Yasser | Engine & Graphics Programmer"
 pagination.pagerSize: 10
 theme: PaperMod
 
@@ -17,17 +17,22 @@ minify:
 
 params:
   env: production # to enable google analytics, opengraph, twitter-cards and schema.
-  title: Ahmed Yasser - Portfolio
-  description: "Ahmed Yasser - Portfolio"
-  keywords: [Blog, Portfolio, PaperMod]
-  author: Me
+  title: "Ahmed Yasser | Engine & Graphics Programmer"
+  description: "Ahmed Yasser, C++ engine and graphics programmer. Portfolio of Timefall, a custom engine with a Vulkan 1.4 renderer, editor and C# scripting, plus gameplay and Unity work."
+  keywords: [Engine Programmer, Graphics Programmer, Rendering, Vulkan, C++, Game Engine, Timefall, Unity, Portfolio]
+  author: Ahmed Yasser
   # author: ["Me", "You"] # multiple authors
-  images: ["<link or path of image for opengraph, twitter-cards>"]
+  images: ["og-image.jpg"]
   DateFormat: "January 2, 2006"
   defaultTheme: dark # dark, light
   disableThemeToggle: false
 
   ShowReadingTime: false
+  schema:
+    publisherType: Person
+    sameAs:
+      - "https://github.com/AhmedYAbbas"
+      - "https://www.linkedin.com/in/ahmedyabbas/"
   ShowShareButtons: false
   ShowPostNavLinks: true
   ShowBreadCrumbs: true
@@ -46,11 +51,11 @@ params:
   assets:
     # disableHLJS: true # to disable highlight.js
     # disableFingerprinting: true
-    favicon: "<link / abs url>"
-    favicon16x16: "<link / abs url>"
-    favicon32x32: "<link / abs url>"
-    apple_touch_icon: "<link / abs url>"
-    safari_pinned_tab: "<link / abs url>"
+    favicon: "favicon.ico"
+    favicon16x16: "favicon-16x16.png"
+    favicon32x32: "favicon-32x32.png"
+    apple_touch_icon: "apple-touch-icon.png"
+    safari_pinned_tab: "favicon-32x32.png"
 
   label:
     text: "Home"
@@ -61,15 +66,19 @@ params:
   profileMode:
     enabled: true
     title: "Hi, I’m Ahmed Yasser" # optional default will be site title
-    subtitle: "A civil engineer turned game programmer, driven by a love for games and the systems that power them. These days I'm focused on graphics and engine programming — building Timefall, a custom C++ (OpenGL/Vulkan) game engine, in my spare time."
+    subtitle: "Engine and graphics programmer. I trained as a civil engineer, then followed my love for games down to the systems underneath them. My main project is **Timefall**, a C++ engine whose renderer I rebuilt on **Vulkan 1.4** behind my own render hardware interface. By day I build 3D science simulations in Unity at PraxiLabs. Based in Cairo, open to relocating."
+    imageTitle: "Ahmed Yasser"
     imageUrl: "Images/me1.jpeg" # optional
     imageWidth: 256 # custom size
     imageHeight: 256 # custom size
     buttons:
-      - name: Projects
-        url: "/projects"
-      - name: PDF Portfolio
-        url: https://drive.google.com/file/d/1yUCGd93nzvC5dHGBnElLmHFSDHgtmn9J/view?usp=drive_link
+      - name: Timefall deep dive
+        url: "/projects/timefall/"
+      - name: All projects
+        url: "/projects/"
+      # Add back once the updated resume PDF is ready:
+      # - name: Resume
+      #   url: "/resume.pdf"
 
   socialIcons: # optional
     - name: "email"
@@ -83,13 +92,6 @@ params:
     - name: "discord"
       url: "https://discord.com/users/457352822221176832"
 
-  analytics:
-    google:
-      SiteVerificationTag: "XYZabc"
-    bing:
-      SiteVerificationTag: "XYZabc"
-    yandex:
-      SiteVerificationTag: "XYZabc"
 
   cover:
     hidden: false # hide everywhere but not in structured data
@@ -110,14 +112,20 @@ params:
     keys: ["title", "permalink", "summary", "content"]
 menu:
   main:
+    - identifier: timefall-deep-dive
+      name: Timefall
+      url: /projects/timefall/
+      weight: 5
     - identifier: projects
       name: Projects
       url: /projects/
       weight: 10
-    - identifier: pdf portfolio
-      name: PDF Portfolio
-      url: https://drive.google.com/file/d/1yUCGd93nzvC5dHGBnElLmHFSDHgtmn9J/view?usp=drive_link
-      weight: 20
+    # The PDF portfolio on Drive is from Jan 2025 and leads with Cyber Defense.
+    # Put this back (or point it at a new PDF) once it is refreshed.
+    # - identifier: pdf portfolio
+    #   name: PDF Portfolio
+    #   url: https://drive.google.com/file/d/1yUCGd93nzvC5dHGBnElLmHFSDHgtmn9J/view?usp=drive_link
+    #   weight: 20
 
 # Read: https://github.com/adityatelange/hugo-PaperMod/wiki/FAQs#using-hugos-syntax-highlighter-chroma
 pygmentsUseClasses: true

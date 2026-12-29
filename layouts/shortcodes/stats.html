@@ -1,0 +1,6 @@
+{{- /* Usage: {{< stats "5.7M|triangles" "1,798|draw calls" >}} */ -}}
+<div class="at-a-glance">
+{{- range .Params }}{{ $p := split . "|" }}
+  <div><strong>{{ index $p 0 }}</strong><span>{{ index $p 1 }}</span></div>
+{{- end }}
+</div>

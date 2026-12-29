@@ -1,0 +1,10 @@
+{{- /* Usage: {{< loopvideo src="/Images/clip" poster="/Images/clip.jpg" caption="..." >}}
+       Expects clip.webm and clip.mp4 next to each other. Replaces large GIFs. */ -}}
+{{- $src := .Get "src" -}}
+<figure>
+  <video autoplay loop muted playsinline preload="metadata" {{ with .Get "poster" }}poster="{{ . | absURL }}"{{ end }}>
+    <source src="{{ printf "%s.webm" $src | absURL }}" type="video/webm">
+    <source src="{{ printf "%s.mp4" $src | absURL }}" type="video/mp4">
+  </video>
+  {{- with .Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>
