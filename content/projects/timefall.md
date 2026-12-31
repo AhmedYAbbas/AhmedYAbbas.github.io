@@ -95,6 +95,6 @@ To prove the scripting layer, I wrote a complete Tetris on top of it in C#: [Tet
 
 ***
 
-The Vulkan renderer lives on the [`vulkan` branch](https://github.com/AhmedYAbbas/Timefall/tree/vulkan). The `main` branch still has the earlier OpenGL version.
+The Vulkan renderer is on `main`. The last OpenGL version is commit [`ab4aa35`](https://github.com/AhmedYAbbas/Timefall/tree/ab4aa35b7ad5946150e01ee2487ad33624b1b8dc).
 
 [Source on GitHub →](https://github.com/AhmedYAbbas/Timefall)
