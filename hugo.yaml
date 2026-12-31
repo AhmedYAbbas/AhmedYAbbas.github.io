@@ -1,6 +1,6 @@
 baseURL: "https://ahmedyabbas.github.io/"
 languageCode: en-us
-title: "Ahmed Yasser | Engine & Graphics Programmer"
+title: "Ahmed Yasser | Game & Engine Programmer"
 pagination.pagerSize: 10
 theme: PaperMod
 
@@ -17,9 +17,9 @@ minify:
 
 params:
   env: production # to enable google analytics, opengraph, twitter-cards and schema.
-  title: "Ahmed Yasser | Engine & Graphics Programmer"
-  description: "Ahmed Yasser, C++ engine and graphics programmer. Portfolio of Timefall, a custom engine with a Vulkan 1.4 renderer, editor and C# scripting, plus gameplay and Unity work."
-  keywords: [Engine Programmer, Graphics Programmer, Rendering, Vulkan, C++, Game Engine, Timefall, Unity, Portfolio]
+  title: "Ahmed Yasser | Game & Engine Programmer"
+  description: "Ahmed Yasser, C++ game and engine programmer. Portfolio of Timefall, a custom engine with a Vulkan 1.4 renderer, editor and C# scripting, plus gameplay and Unity work."
+  keywords: [Game Programmer, Engine Programmer, Graphics Programmer, Rendering, Vulkan, C++, Game Engine, Timefall, Unity, Portfolio]
   author: Ahmed Yasser
   # author: ["Me", "You"] # multiple authors
   images: ["og-image.jpg"]
@@ -66,7 +66,7 @@ params:
   profileMode:
     enabled: true
     title: "Hi, I’m Ahmed Yasser" # optional default will be site title
-    subtitle: "Engine and graphics programmer. I trained as a civil engineer, then followed my love for games down to the systems underneath them. My main project is **Timefall**, a C++ engine whose renderer I rebuilt on **Vulkan 1.4** behind my own render hardware interface. By day I build 3D science simulations in Unity at PraxiLabs. Based in Cairo, open to relocating."
+    subtitle: "Game and engine programmer. I trained as a civil engineer, then followed my love for games down to the systems underneath them. My main project is **Timefall**, a C++ engine whose renderer I rebuilt on **Vulkan 1.4** behind my own render hardware interface. By day I build 3D science simulations in Unity at PraxiLabs. Based in Cairo, open to relocating."
     imageTitle: "Ahmed Yasser"
     imageUrl: "Images/me1.jpeg" # optional
     imageWidth: 256 # custom size
